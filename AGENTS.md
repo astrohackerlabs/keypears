@@ -371,6 +371,30 @@ Two-layer auth gate:
 1. `_app.tsx` — requires logged in (any user), redirects to `/` if not
 2. `_app/_saved.tsx` — requires password set, redirects to `/welcome` if not
 
+## Running on Astrohacker
+
+KeyPears runs on [Astrohacker](https://astrohacker.com/app) as the project
+`astrohacker.com/keypears`. Its issues and PRs live in Astrohacker only, never
+on GitHub (Ryan, 2026-12-10: "we will NOT use github issues - ever"): file
+work with `astrohacker issue create`, and GitHub holds git alone.
+[`.ahfact.json`](.ahfact.json) names each role's file and the hooks in
+[`af.nu`](af.nu):
+
+| Role | File |
+|---|---|
+| worker | [skills/af-worker](skills/af-worker/SKILL.md) |
+| code | [skills/af-code](skills/af-code/SKILL.md) |
+| review | [skills/af-review](skills/af-review/SKILL.md) |
+
+`astrohacker role show ROLE` prints the generic protocol each file builds on.
+`astrohacker check` runs `nu af.nu check`, the deterministic suite every PR
+must pass; Astrohacker's recorded check is the gate, and a review subagent's
+pass merges. There is no deploy hook: deploys stay with a person.
+
+The `issues/` and `epics/` folders below are the record of work from before
+Astrohacker. An Astrohacker job follows its Astrohacker issue and the role
+protocols, and adds to those folders only when its issue asks.
+
 ## Epics
 
 Epics live in `epics/`. They describe coherent goals that are larger than one

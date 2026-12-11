@@ -1,0 +1,21 @@
+{
+  "project": "keypears",
+  "issues": "factory",
+  "hooks": {
+    "setup": "nu af.nu setup",
+    "check": "nu af.nu check"
+  },
+  "roles": {
+    "worker": { "file": "skills/af-worker/SKILL.md", "tools": ["astrohacker", "git"] },
+    "code": {
+      "file": "skills/af-code/SKILL.md",
+      "tools": ["astrohacker", "git", "bun", "nu"],
+      "hooks": ["setup", "check"]
+    },
+    "review": {
+      "file": "skills/af-review/SKILL.md",
+      "tools": ["astrohacker", "git", "bun", "nu"],
+      "hooks": ["setup", "check"]
+    }
+  }
+}

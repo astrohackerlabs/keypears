@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { execSync } from "node:child_process";
+import { configDefaults } from "vitest/config";
 
 function gitSha(): string {
   if (process.env.KEYPEARS_BUILD_SHA) {
@@ -39,4 +40,8 @@ export default defineConfig({
     }),
   },
   plugins: [tsConfigPaths(), tanstackStart(), react(), tailwindcss()],
+  test: {
+    // e2e/ holds Playwright specs (`bun run e2e`), not Vitest tests.
+    exclude: [...configDefaults.exclude, "e2e/**"],
+  },
 });

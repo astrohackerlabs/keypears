@@ -78,6 +78,9 @@ async function loadBlogPosts(): Promise<BlogPost[]> {
 
 function generateFeeds(posts: BlogPost[]): void {
   const siteUrl = "https://keypears.com";
+  // Date the feed by its newest post, not the build's clock, so a build
+  // reproduces the committed feeds exactly.
+  const updated = posts[0]?.date ?? new Date(0);
 
   const feed = new Feed({
     title: "KeyPears Blog",
@@ -86,7 +89,8 @@ function generateFeeds(posts: BlogPost[]): void {
     link: siteUrl,
     language: "en",
     favicon: `${siteUrl}/favicon-dark.png`,
-    copyright: `Copyright ${new Date().getFullYear()} Identellica LLC`,
+    updated,
+    copyright: `Copyright ${updated.getUTCFullYear()} Identellica LLC`,
     feedLinks: {
       rss: `${siteUrl}/blog/feed.xml`,
       atom: `${siteUrl}/blog/atom.xml`,
