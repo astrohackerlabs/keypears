@@ -87,7 +87,7 @@ domain. The admin is verified against `keypears.json` on every privileged action
 If the `admin` field changes, the old admin immediately loses access.
 
 The same `admin` field and claim flow also apply when you want to administer
-your *own* server's primary domain. For that case — the symmetric one — see
+your _own_ server's primary domain. For that case — the symmetric one — see
 [Claiming your primary domain](/docs/self-hosting#claiming-your-primary-domain)
 in the self-hosting guide, which walks through the `KEYPEARS_ADMIN` env var
 and the setup sequence.
@@ -187,18 +187,18 @@ queue, no silent retry, and no delayed bounce notification.
 
 Each message stored on the server contains:
 
-| Field                    | Description                                              |
-| ------------------------ | -------------------------------------------------------- |
-| `senderAddress`          | Full address (e.g. `alice@acme.com`)                     |
-| `encryptedContent`       | Hybrid-encrypted message (recipient's copy)              |
-| `senderEncryptedContent` | Hybrid-encrypted message (sender's copy)                 |
-| `senderEd25519PubKey`    | Sender's Ed25519 public key                              |
-| `senderX25519PubKey`     | Sender's X25519 public key                               |
-| `senderMldsaPubKey`      | Sender's ML-DSA-65 verifying key                         |
-| `recipientX25519PubKey`  | Recipient's X25519 public key                            |
-| `recipientMlkemPubKey`   | Recipient's ML-KEM-768 encapsulation key                 |
-| `senderSignature`        | Composite Ed25519 + ML-DSA-65 signature (3,374 bytes)    |
-| `isRead`                 | Whether the recipient has viewed this message             |
+| Field                    | Description                                           |
+| ------------------------ | ----------------------------------------------------- |
+| `senderAddress`          | Full address (e.g. `alice@acme.com`)                  |
+| `encryptedContent`       | Hybrid-encrypted message (recipient's copy)           |
+| `senderEncryptedContent` | Hybrid-encrypted message (sender's copy)              |
+| `senderEd25519PubKey`    | Sender's Ed25519 public key                           |
+| `senderX25519PubKey`     | Sender's X25519 public key                            |
+| `senderMldsaPubKey`      | Sender's ML-DSA-65 verifying key                      |
+| `recipientX25519PubKey`  | Recipient's X25519 public key                         |
+| `recipientMlkemPubKey`   | Recipient's ML-KEM-768 encapsulation key              |
+| `senderSignature`        | Composite Ed25519 + ML-DSA-65 signature (3,374 bytes) |
+| `isRead`                 | Whether the recipient has viewed this message         |
 
 All keys are stored so the recipient can verify the composite signature and
 perform hybrid decryption, even after key rotation.
@@ -214,13 +214,13 @@ and the recipient's server (after pulling the message).
 All server-to-server communication uses oRPC — a type-safe RPC framework. The
 API is mounted at `/api` and provides the following public procedures:
 
-| Procedure         | Description                                                       |
-| ----------------- | ----------------------------------------------------------------- |
-| `serverInfo`      | Returns domain info                                               |
+| Procedure         | Description                                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------------------------- |
+| `serverInfo`      | Returns domain info                                                                                     |
 | `getPublicKey`    | Returns four active public keys (Ed25519, X25519, ML-DSA-65, ML-KEM-768) and `keyNumber` for an address |
-| `getPowChallenge` | Issues an authenticated PoW challenge (requires sender signature) |
-| `notifyMessage`   | Notifies server of a new incoming message                         |
-| `pullMessage`     | Serves a pending message delivery (idempotent, token-based)       |
+| `getPowChallenge` | Issues an authenticated PoW challenge (requires sender signature)                                       |
+| `notifyMessage`   | Notifies server of a new incoming message                                                               |
+| `pullMessage`     | Serves a pending message delivery (idempotent, token-based)                                             |
 
 ## Migration
 

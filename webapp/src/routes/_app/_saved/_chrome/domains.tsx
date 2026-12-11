@@ -138,8 +138,8 @@ function DomainsPage() {
         <p className="text-muted-foreground mt-1 text-sm">
           To claim a domain, host a{" "}
           <code className="text-foreground">keypears.json</code> file at{" "}
-          <code className="text-foreground">/.well-known/keypears.json</code>{" "}
-          on the domain you control, then click Claim.
+          <code className="text-foreground">/.well-known/keypears.json</code> on
+          the domain you control, then click Claim.
         </p>
 
         <form onSubmit={handleClaim} className="mt-4 flex flex-col gap-3">
@@ -181,9 +181,9 @@ function DomainsPage() {
                 required
               />
               <span className="text-muted-foreground mt-1 block text-[11px]">
-                Must be your own KeyPears address. This server verifies that
-                the <code className="text-foreground">admin</code> field
-                matches the user claiming the domain.
+                Must be your own KeyPears address. This server verifies that the{" "}
+                <code className="text-foreground">admin</code> field matches the
+                user claiming the domain.
               </span>
             </label>
           </div>
@@ -192,7 +192,8 @@ function DomainsPage() {
             <p className="text-muted-foreground text-xs">
               Place this at{" "}
               <code className="text-foreground">
-                https://{trimmedDomain || "<your-domain>"}/.well-known/keypears.json
+                https://{trimmedDomain || "<your-domain>"}
+                /.well-known/keypears.json
               </code>
             </p>
             <div className="relative mt-2">

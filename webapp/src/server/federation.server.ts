@@ -105,9 +105,7 @@ export async function verifyDomainAdmin(
 // of addresses it hosts. This is the protocol trust boundary, not a
 // transparency-backed key directory.
 
-export async function fetchRemotePublicKey(
-  address: string,
-): Promise<{
+export async function fetchRemotePublicKey(address: string): Promise<{
   ed25519PublicKey: string;
   x25519PublicKey: string;
   signingPublicKey: string;
@@ -119,7 +117,14 @@ export async function fetchRemotePublicKey(
 
   const client = await getRemoteClient(parsed.domain);
   const result = await client.getPublicKey({ address });
-  if (!result.signingPublicKey || !result.encapPublicKey || !result.ed25519PublicKey || !result.x25519PublicKey || result.keyNumber == null) return null;
+  if (
+    !result.signingPublicKey ||
+    !result.encapPublicKey ||
+    !result.ed25519PublicKey ||
+    !result.x25519PublicKey ||
+    result.keyNumber == null
+  )
+    return null;
   return {
     ed25519PublicKey: result.ed25519PublicKey,
     x25519PublicKey: result.x25519PublicKey,
