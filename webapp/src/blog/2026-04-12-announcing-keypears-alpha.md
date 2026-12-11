@@ -46,7 +46,7 @@ identity with end-to-end messaging, then was acquired by Zoom and effectively
 shut down — a cautionary case for centralized hosting of decentralization-aspirational
 products.
 
-We wanted what email got right *and* what email got wrong, in one protocol,
+We wanted what email got right _and_ what email got wrong, in one protocol,
 mandatory from day one.
 
 ## What KeyPears is
@@ -151,7 +151,7 @@ KeyPears under the assumption that the data will outlive this phase.
 When we are confident there are no fundamental flaws — measured in months of
 operation under real load with continued review — we will remove the alpha
 flag and the warning that comes with it. Until then, treat KeyPears as a
-system you can rely on for messaging and secret storage *most of the time*,
+system you can rely on for messaging and secret storage _most of the time_,
 with the caveat that the floor could fall out exactly once. **Don't store the
 only copy of anything you can't afford to recreate.**
 

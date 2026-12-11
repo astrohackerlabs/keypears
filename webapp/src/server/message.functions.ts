@@ -100,15 +100,23 @@ export const sendMessage = createServerFn({ method: "POST" })
     const senderActiveKey = await getActiveKey(senderId);
     if (!senderActiveKey) throw new Error("No active key");
     if (input.senderMldsaPubKey !== senderActiveKey.signingPublicKey.toHex()) {
-      throw new Error("senderMldsaPubKey does not match your active signing key");
+      throw new Error(
+        "senderMldsaPubKey does not match your active signing key",
+      );
     }
     // Validate senderEd25519PubKey matches the authenticated user's active ed25519 key
-    if (input.senderEd25519PubKey !== senderActiveKey.ed25519PublicKey.toHex()) {
-      throw new Error("senderEd25519PubKey does not match your active ed25519 key");
+    if (
+      input.senderEd25519PubKey !== senderActiveKey.ed25519PublicKey.toHex()
+    ) {
+      throw new Error(
+        "senderEd25519PubKey does not match your active ed25519 key",
+      );
     }
     // Validate senderX25519PubKey matches the authenticated user's active x25519 key
     if (input.senderX25519PubKey !== senderActiveKey.x25519PublicKey.toHex()) {
-      throw new Error("senderX25519PubKey does not match your active x25519 key");
+      throw new Error(
+        "senderX25519PubKey does not match your active x25519 key",
+      );
     }
 
     // Convert hex inputs to WebBuf for DB and crypto operations
@@ -119,7 +127,9 @@ export const sendMessage = createServerFn({ method: "POST" })
     const senderEd25519PubKeyBuf = WebBuf.fromHex(input.senderEd25519PubKey);
     const senderX25519PubKeyBuf = WebBuf.fromHex(input.senderX25519PubKey);
     const senderMldsaPubKeyBuf = WebBuf.fromHex(input.senderMldsaPubKey);
-    const recipientX25519PubKeyBuf = WebBuf.fromHex(input.recipientX25519PubKey);
+    const recipientX25519PubKeyBuf = WebBuf.fromHex(
+      input.recipientX25519PubKey,
+    );
     const recipientMlkemPubKeyBuf = WebBuf.fromHex(input.recipientMlkemPubKey);
     const senderSignatureBuf = WebBuf.fromHex(input.senderSignature);
 
@@ -165,14 +175,20 @@ export const sendMessage = createServerFn({ method: "POST" })
       if (!recipientUser.passwordHash) throw new Error("Recipient not found");
 
       // Validate recipient keys match the specified key set (by keyNumber)
-      const recipientKey = await getKeyByNumber(recipientUser.id, input.recipientKeyNumber);
-      if (!recipientKey) throw new Error("Recipient key not found for keyNumber");
+      const recipientKey = await getKeyByNumber(
+        recipientUser.id,
+        input.recipientKeyNumber,
+      );
+      if (!recipientKey)
+        throw new Error("Recipient key not found for keyNumber");
       if (input.recipientMlkemPubKey !== recipientKey.encapPublicKey.toHex()) {
         throw new Error(
           "recipientMlkemPubKey does not match recipient's encap key",
         );
       }
-      if (input.recipientX25519PubKey !== recipientKey.x25519PublicKey.toHex()) {
+      if (
+        input.recipientX25519PubKey !== recipientKey.x25519PublicKey.toHex()
+      ) {
         throw new Error(
           "recipientX25519PubKey does not match recipient's x25519 key",
         );

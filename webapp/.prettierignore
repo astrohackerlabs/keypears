@@ -3,4 +3,5 @@ node_modules
 .tanstack
 public/helvetiker_bold.typeface.json
 src/routeTree.gen.ts
+public/blog/feed.json
 src/lib/icons.ts

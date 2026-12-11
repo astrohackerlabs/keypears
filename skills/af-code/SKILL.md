@@ -16,11 +16,11 @@ database rules and its env var invariant are mandatory.
 - The worktree is `../keypears-worktrees/issue-N` on branch `issue-N`. The
   primary checkout (`~/dev/keypears` on `rxc`) stays on `main`.
 - `astrohacker check` runs `nu af.nu check`, the complete deterministic
-  suite: the frozen install, then the webapp's typecheck, lint, unit tests
-  (Vitest) and production build, the client's typecheck, pow5-ts's typecheck
-  and lint, and the passapples and lockberries builds. It fails if a build
-  changes a tracked file, so commit regenerated output (such as
-  `webapp/public/blog/*.xml`). Never open a PR that fails it.
+  suite: the frozen install, then the webapp's typecheck, lint, formatting,
+  unit tests (Vitest) and production build, the client's typecheck,
+  pow5-ts's typecheck and lint, and the passapples and lockberries builds.
+  It fails if a build changes a tracked file, so commit regenerated output
+  (such as `webapp/public/blog/*.xml`). Never open a PR that fails it.
 - Focused checks for a checkpoint: `bun run typecheck`, `bun run lint` and
   `bun run test` in `webapp/`, or one Vitest file
   (`bunx vitest run <path>`).
@@ -39,9 +39,6 @@ database rules and its env var invariant are mandatory.
 - **pow5-ts browser tests** (`bunx vitest run` in `packages/pow5-ts/`) need
   Playwright's Chromium with WebGPU. Run them for a change to PoW code when
   the machine can.
-- `bun run format:check` isn't in the check yet: `main` has files Prettier
-  would change. Format the files you touch (`bunx prettier --write <file>`),
-  and never reformat unrelated files as a side effect.
 
 ## Docs and invariants
 

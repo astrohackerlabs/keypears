@@ -252,9 +252,7 @@ function WelcomePage() {
                   </p>
                 )}
                 {confirm.length > 0 && password === confirm && (
-                  <p className="mt-1 text-xs text-green-500">
-                    Passwords match
-                  </p>
+                  <p className="mt-1 text-xs text-green-500">Passwords match</p>
                 )}
               </div>
               <div className="flex items-start gap-3">

@@ -37,6 +37,7 @@ def "main check" [] {
   main setup
   step 'webapp typecheck' 'webapp' [bun run typecheck]
   step 'webapp lint' 'webapp' [bun run lint]
+  step 'webapp format' 'webapp' [bun run format:check]
   step 'webapp unit tests' 'webapp' [bun run test]
   step 'webapp build' 'webapp' [bun run build]
   step 'client typecheck' 'packages/client' [bunx tsc --noEmit -p .]

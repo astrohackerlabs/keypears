@@ -147,17 +147,17 @@ discarded.
 
 ## Algorithms
 
-| Purpose         | Algorithm                                | Library                      |
-| --------------- | ---------------------------------------- | ---------------------------- |
-| Hash            | SHA-256                                  | `@webbuf/sha256`             |
-| MAC             | HMAC-SHA-256                             | `@webbuf/sha256`             |
-| KDF             | PBKDF2-HMAC-SHA-256 (RFC 8018)           | Web Crypto (`crypto.subtle`) |
-| Encryption      | AES-256-GCM (AEAD)                       | `@webbuf/aesgcm`             |
-| Classical signing  | Ed25519                                  | `@webbuf/ed25519`            |
-| Classical DH       | X25519                                   | `@webbuf/x25519`             |
-| PQ signing         | ML-DSA-65 (NIST, FIPS 204)               | `@webbuf/mldsa`              |
-| PQ encryption      | ML-KEM-768 (NIST, FIPS 203)              | `@webbuf/mlkem`              |
-| Rounds per tier | 300,000 client-side, 600,000 server-side |                              |
+| Purpose           | Algorithm                                | Library                      |
+| ----------------- | ---------------------------------------- | ---------------------------- |
+| Hash              | SHA-256                                  | `@webbuf/sha256`             |
+| MAC               | HMAC-SHA-256                             | `@webbuf/sha256`             |
+| KDF               | PBKDF2-HMAC-SHA-256 (RFC 8018)           | Web Crypto (`crypto.subtle`) |
+| Encryption        | AES-256-GCM (AEAD)                       | `@webbuf/aesgcm`             |
+| Classical signing | Ed25519                                  | `@webbuf/ed25519`            |
+| Classical DH      | X25519                                   | `@webbuf/x25519`             |
+| PQ signing        | ML-DSA-65 (NIST, FIPS 204)               | `@webbuf/mldsa`              |
+| PQ encryption     | ML-KEM-768 (NIST, FIPS 203)              | `@webbuf/mlkem`              |
+| Rounds per tier   | 300,000 client-side, 600,000 server-side |                              |
 
 ## Implementation
 
