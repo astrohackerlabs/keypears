@@ -435,16 +435,9 @@ procedures live in workflow skills:
 - `claude-review` and `codex-review` for explicit external review modes;
 - `orthogonal-review` for cross-harness review routing.
 
-Project skills live under `skills/`. Agent harnesses expose skills through
-`.codex/skills/` and `.claude/skills/`, which are real directories containing
-individual symlinks, not whole-directory symlinks. Shared skills may link to the
-same `skills/<name>/` implementation. Harness-specific skills may use the same
-public skill name with different targets, but the difference must be documented
-in the issue or docs that introduce it.
-
-When adding or auditing skill links, compare each agent directory against the
-shared skill list and check for broken symlinks. If a link intentionally
-diverges for one harness, document the exception near the change.
+Project skills live under `skills/`. Open `skills/<name>/SKILL.md` directly
+for the workflow you need. To keep the repository compatible with Lore,
+do not track symlinks in `.codex/skills/` or `.claude/skills/`.
 
 Non-negotiable rules:
 
