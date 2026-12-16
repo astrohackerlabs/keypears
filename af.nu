@@ -32,8 +32,28 @@ def "main setup" [] {
   step 'bun install' '.' [bun install --frozen-lockfile]
 }
 
+# Without Git, compare only files present before setup. Skip Lore metadata,
+# dependencies and ignored build output, including leftovers from earlier runs.
+def snapshot [] {
+  glob **/* --no-dir --no-symlink --exclude [
+    **/{.lore,node_modules,dist,.astro,.tanstack,.wrangler,logs,test-results,playwright-report}/**
+    **/{.env,.env.keys,.DS_Store}
+    vendor/{nodemailer,lettre}/**
+    infra/terraform/.terraform/**
+    infra/terraform/{*.tfvars,terraform.tfstate*}
+  ] | each {|file| {path: $file, digest: (open --raw $file | hash sha256)} }
+}
+
 def "main check" [] {
   let start = (date now)
+  cd (root)
+  let git = (root | path join '.git' | path exists)
+  let before = if not $git {
+    # Vite's build label and Astro's telemetry otherwise probe Git themselves.
+    $env.KEYPEARS_BUILD_SHA = ($env.KEYPEARS_BUILD_SHA? | default --empty 'unknown')
+    $env.ASTRO_TELEMETRY_DISABLED = '1'
+    snapshot
+  }
   main setup
   step 'webapp typecheck' 'webapp' [bun run typecheck]
   step 'webapp lint' 'webapp' [bun run lint]
@@ -46,8 +66,13 @@ def "main check" [] {
   step 'passapples build' 'passapples' [bunx astro build]
   step 'lockberries build' 'lockberries' [bunx astro build]
   # The builds must reproduce what's committed (the blog feeds, say).
-  cd (root)
-  let dirty = (^git status --porcelain | str trim)
+  let dirty = if $git {
+    ^git status --porcelain | str trim
+  } else {
+    $before | where {|file|
+      ($file.path | path type) != 'file' or (open --raw $file.path | hash sha256) != $file.digest
+    } | get path | str join "\n"
+  }
   if $dirty != '' {
     print --stderr $dirty
     error make {msg: 'the build changed tracked files: commit the regenerated output'}
